@@ -1,5 +1,29 @@
 # MakeMeULP — Cherry MX ULP keycap profiles
 
+the content of this Repo allows you to export the following Keycaps with an Cherry ULP Mount:
+- Subliminal Contradiction
+- DES
+- Chicago Stenographer
+- mnhTTn
+- your own (experimental) 
+
+Furthmore, you can adjust the following: 
+- Back growth of the spring fin (experimental)
+- height, with a minimum of 0.5mm vertical thickness
+    - this scales across the entire cap, so a 0.5mm SC will have a more shallow dish.
+- size and spacing (Choc and MX) for all caps
+
+
+Sprue support within their own files. 
+or seperate scad file for mix and match 
+
+
+a lot of love goes out to the keycap creators respectively ([`NOTICE.md`](NOTICE.md) 
+
+
+
+
+
 Independent OpenSCAD project for **Cherry MX Ultra Low Profile (ULP)** keycaps.
 It is derived from Pseudoku's original keycap profile code via the
 zzeneg/jusdisgi fork lineage (formerly published as PseudonymiCaps), but is now
