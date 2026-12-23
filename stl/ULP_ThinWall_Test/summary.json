@@ -1,0 +1,290 @@
+{
+  "method": {
+    "vertical_grid_step_mm": 0.25,
+    "vertical_z_step_mm": 0.05,
+    "normal_sample_step_mm": 0.2,
+    "edge_margin_mm": 2.0
+  },
+  "samples": {
+    "mnhttn_wall040.stl": {
+      "profile": "profiles/ULP_mnhttn.scad",
+      "knob": {
+        "top_wall_mode": "0.4mm"
+      },
+      "vertical_min_mm": 0.4,
+      "vertical_xy": [
+        -7.01,
+        -1.76
+      ],
+      "top_z_mm": 2.2,
+      "normal_min_mm": 0.8599,
+      "normal_xy": [
+        0.0,
+        -1.51
+      ],
+      "watertight": true
+    },
+    "mnhttn_wall050.stl": {
+      "profile": "profiles/ULP_mnhttn.scad",
+      "knob": {
+        "top_wall_mode": "0.5mm"
+      },
+      "vertical_min_mm": 0.5,
+      "vertical_xy": [
+        -7.01,
+        -1.76
+      ],
+      "top_z_mm": 2.3,
+      "normal_min_mm": 0.9599,
+      "normal_xy": [
+        0.0,
+        4.46
+      ],
+      "watertight": true
+    },
+    "mnhttn_wall070.stl": {
+      "profile": "profiles/ULP_mnhttn.scad",
+      "knob": {
+        "mnhttn_height_trim": 0.2
+      },
+      "vertical_min_mm": 0.7,
+      "vertical_xy": [
+        -7.01,
+        -0.26
+      ],
+      "top_z_mm": 2.5,
+      "normal_min_mm": 1.1956,
+      "normal_xy": [
+        -0.0,
+        -1.23
+      ],
+      "watertight": true
+    },
+    "mnhttn_wall080.stl": {
+      "profile": "profiles/ULP_mnhttn.scad",
+      "knob": {
+        "mnhttn_height_trim": 0.09
+      },
+      "vertical_min_mm": 0.8,
+      "vertical_xy": [
+        -7.01,
+        -1.01
+      ],
+      "top_z_mm": 2.6,
+      "normal_min_mm": 1.2805,
+      "normal_xy": [
+        5.01,
+        -0.0
+      ],
+      "watertight": true
+    },
+    "mnhttn_wall090.stl": {
+      "profile": "profiles/ULP_mnhttn.scad",
+      "knob": {
+        "mnhttn_height_trim": 0.0
+      },
+      "vertical_min_mm": 0.9,
+      "vertical_xy": [
+        -7.01,
+        -1.76
+      ],
+      "top_z_mm": 2.7,
+      "normal_min_mm": 1.3499,
+      "normal_xy": [
+        0.0,
+        -5.6
+      ],
+      "watertight": true
+    },
+    "sc_alpha_wall040.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "top_wall_mode": "0.4mm",
+        "variant": "Alpha"
+      },
+      "vertical_min_mm": 0.4,
+      "vertical_xy": [
+        -0.77,
+        -6.27
+      ],
+      "top_z_mm": 2.15,
+      "normal_min_mm": 0.7892,
+      "normal_xy": [
+        -0.07,
+        -6.84
+      ],
+      "watertight": true
+    },
+    "sc_alpha_wall050.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "top_wall_mode": "0.5mm",
+        "variant": "Alpha"
+      },
+      "vertical_min_mm": 0.5,
+      "vertical_xy": [
+        -0.77,
+        -6.27
+      ],
+      "top_z_mm": 2.25,
+      "normal_min_mm": 0.8912,
+      "normal_xy": [
+        -0.34,
+        -6.84
+      ],
+      "watertight": true
+    },
+    "sc_alpha_wall070.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "ulpHeightLift": -1.36,
+        "variant": "Alpha"
+      },
+      "vertical_min_mm": 0.7,
+      "vertical_xy": [
+        -0.52,
+        -6.27
+      ],
+      "top_z_mm": 2.45,
+      "normal_min_mm": 1.0832,
+      "normal_xy": [
+        0.26,
+        -6.9
+      ],
+      "watertight": true
+    },
+    "sc_alpha_wall080.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "ulpHeightLift": -1.16,
+        "variant": "Alpha"
+      },
+      "vertical_min_mm": 0.8,
+      "vertical_xy": [
+        -0.77,
+        -6.27
+      ],
+      "top_z_mm": 2.55,
+      "normal_min_mm": 1.175,
+      "normal_xy": [
+        0.2,
+        -6.93
+      ],
+      "watertight": true
+    },
+    "sc_alpha_wall090.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "ulpHeightLift": -0.95,
+        "variant": "Alpha"
+      },
+      "vertical_min_mm": 0.9,
+      "vertical_xy": [
+        -0.52,
+        -6.27
+      ],
+      "top_z_mm": 2.65,
+      "normal_min_mm": 1.2842,
+      "normal_xy": [
+        -0.65,
+        -6.96
+      ],
+      "watertight": true
+    },
+    "sc_convex_wall040.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "top_wall_mode": "0.4mm",
+        "variant": "Convex"
+      },
+      "vertical_min_mm": 0.4,
+      "vertical_xy": [
+        -6.77,
+        -6.27
+      ],
+      "top_z_mm": 2.15,
+      "normal_min_mm": 0.7952,
+      "normal_xy": [
+        -6.79,
+        -6.67
+      ],
+      "watertight": true
+    },
+    "sc_convex_wall050.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "top_wall_mode": "0.5mm",
+        "variant": "Convex"
+      },
+      "vertical_min_mm": 0.5,
+      "vertical_xy": [
+        -6.77,
+        -6.27
+      ],
+      "top_z_mm": 2.25,
+      "normal_min_mm": 0.8962,
+      "normal_xy": [
+        6.8,
+        -6.67
+      ],
+      "watertight": true
+    },
+    "sc_convex_wall070.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "ulpHeightLift": -1.9,
+        "variant": "Convex"
+      },
+      "vertical_min_mm": 0.7,
+      "vertical_xy": [
+        -6.77,
+        -6.27
+      ],
+      "top_z_mm": 2.45,
+      "normal_min_mm": 1.1216,
+      "normal_xy": [
+        -6.58,
+        -6.8
+      ],
+      "watertight": true
+    },
+    "sc_convex_wall080.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "ulpHeightLift": -1.76,
+        "variant": "Convex"
+      },
+      "vertical_min_mm": 0.8,
+      "vertical_xy": [
+        -6.77,
+        -6.27
+      ],
+      "top_z_mm": 2.55,
+      "normal_min_mm": 1.1777,
+      "normal_xy": [
+        6.89,
+        -6.79
+      ],
+      "watertight": true
+    },
+    "sc_convex_wall090.stl": {
+      "profile": "profiles/ULP_Subliminal_Contradiction.scad",
+      "knob": {
+        "ulpHeightLift": -1.62,
+        "variant": "Convex"
+      },
+      "vertical_min_mm": 0.9,
+      "vertical_xy": [
+        -6.77,
+        -6.27
+      ],
+      "top_z_mm": 2.65,
+      "normal_min_mm": 1.254,
+      "normal_xy": [
+        -6.9,
+        -6.88
+      ],
+      "watertight": true
+    }
+  }
+}

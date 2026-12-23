@@ -1,0 +1,13 @@
+# Generated exports
+exports/
+
+# Local reference documents / CAD (not redistributed)
+reference/cherry_ulp/
+
+# Local-only old work / artifacts
+legacy/
+
+# Python / editor / OS noise
+__pycache__/
+*.pyc
+.DS_Store
