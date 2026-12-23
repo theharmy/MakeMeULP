@@ -8,7 +8,7 @@ the content of this Repo allows you to export the following Keycaps with an Cher
 - your own (experimental) 
 
 Furthmore, you can adjust the following: 
-- Back growth of the spring fin (experimental)
+- Back growth of the spring fin 
 - height, with a minimum of 0.5mm vertical thickness
     - this scales across the entire cap, so a 0.5mm SC will have a more shallow dish.
 - size and spacing (Choc and MX) for all caps
@@ -17,8 +17,10 @@ Furthmore, you can adjust the following:
 Sprue support within their own files. 
 or seperate scad file for mix and match 
 
+the back growth is in an attempt to make the sound dampening fin easier to print. 
+as of now this has not been tested. 
 
-a lot of love goes out to the keycap creators respectively ([`NOTICE.md`](NOTICE.md) 
+a lot of love goes out to the keycap creators respectively [`NOTICE.md`](NOTICE.md) 
 
 
 after this point is AI Work, apologies for that. 
