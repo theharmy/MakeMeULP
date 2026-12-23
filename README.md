@@ -21,8 +21,8 @@ or seperate scad file for mix and match
 a lot of love goes out to the keycap creators respectively ([`NOTICE.md`](NOTICE.md) 
 
 
-
-
+after this point is AI Work, apologies for that. 
+---
 
 Independent OpenSCAD project for **Cherry MX Ultra Low Profile (ULP)** keycaps.
 It is derived from Pseudoku's original keycap profile code via the
