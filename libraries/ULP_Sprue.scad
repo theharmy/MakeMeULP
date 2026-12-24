@@ -5,6 +5,10 @@
 // Keycap grids use low flat bars (2.0 x 0.6 mm, bottom at z=0) so they stay
 // below even the lowest SC cap tops. Round rods (radius 0.8 mm, z=1.0) remain
 // available for the spring-fin test coupon and older custom files.
+//
+// JLCPCB-friendly limit: at most 10 connected pieces in one sprue batch.
+
+ULP_SPRUE_MAX_PIECES = 10;
 
 module ulp_sprue_x(length = 4, radius = 0.8, z = 1.0) {
     translate([0, 0, z])
@@ -52,6 +56,9 @@ module ulp_sprue_repeat(
 ) {
     cols = max(1, floor(columns));
     rws = max(1, floor(rows));
+    assert(!enable || cols * rws <= ULP_SPRUE_MAX_PIECES,
+        str("sprue grid exceeds maximum of ", ULP_SPRUE_MAX_PIECES,
+            " connected pieces (columns * rows)"));
     if (enable) {
         for (r = [0 : rws - 1])
             for (c = [0 : cols - 1])
@@ -79,6 +86,9 @@ module ulp_sprue_layout(
 ) {
     cols = max(1, floor(columns));
     rws = max(1, floor(rows));
+    assert(cols * rws <= ULP_SPRUE_MAX_PIECES,
+        str("sprue grid exceeds maximum of ", ULP_SPRUE_MAX_PIECES,
+            " connected pieces (columns * rows)"));
     rod_x = pitch_x - cap_width_x + 2 * embed;
     rod_y = pitch_y - cap_width_y + 2 * embed;
 

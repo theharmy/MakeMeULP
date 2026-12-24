@@ -40,9 +40,11 @@ wall.
   `z = 0`), clear of the ULP cutter and low enough for even the thinnest SC
   caps. All four base profiles have built-in `sprue_enable` / `columns` /
   `rows` / `pitch_x` / `pitch_y` grid controls and `tools/export_ulp.py`
-  exports the connected grid directly. The spring-fin test coupon still uses
-  round rods. For resin/FDM, test a small batch first and make sure
-  supports/cleanup do not damage the socket or fins.
+  exports the connected grid directly. Keep each connected sprue batch at
+  **10 pieces maximum** (JLCPCB-friendly limit). The spring-fin test coupon
+  still uses round rods and supports `orientation_repeat` for flipped-block
+  print-orientation comparisons. For resin/FDM, test a small batch first and
+  make sure supports/cleanup do not damage the socket or fins.
 
 ## Print orientation export
 

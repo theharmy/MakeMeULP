@@ -191,7 +191,13 @@ def main() -> int:
         m = re.fullmatch(r"(\d+)[xX](\d+)", args.sprue.strip())
         if not m:
             raise SystemExit("--sprue must look like 4x2")
-        sprue = (int(m.group(1)), int(m.group(2)))
+        cols, rows = int(m.group(1)), int(m.group(2))
+        if cols < 1 or rows < 1 or cols * rows > 10:
+            raise SystemExit(
+                f"--sprue {cols}x{rows} exceeds JLCPCB-friendly maximum "
+                "of 10 connected pieces (columns * rows <= 10)"
+            )
+        sprue = (cols, rows)
     args.sprue = sprue
 
     print(f"loading {args.input} ...")

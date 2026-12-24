@@ -19,18 +19,21 @@ use <../libraries/ULP_Sprue.scad>
 // ---- files and counts (edit this list) -------------------------------------
 // Each entry is [filename, quantity].
 cap_sets = [
-    ["../exports/ULP_Subliminal_Contradiction.stl", 15],
-    ["../exports/ULP_mnhttn.stl", 8],
-    // ["cap_3.stl", 8]
+    ["../exports/ULP_Subliminal_Contradiction.stl", 6],
+    ["../exports/ULP_mnhttn.stl", 4],
+    // ["cap_3.stl", 2]
 ];
 
 // Expand the count list into the ordered placement list used below.
+// JLCPCB-friendly maximum: 10 connected pieces per sprue batch.
 cap_files = [
     for (entry = cap_sets)
         if (entry[1] > 0)
             for (n = [1 : entry[1]])
                 entry[0]
 ];
+assert(len(cap_files) <= 10,
+    "ULP_Sprue_Keycaps: maximum 10 connected pieces per sprue batch");
 
 // ---- layout ----------------------------------------------------------------
 columns = 4;

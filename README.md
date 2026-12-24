@@ -200,7 +200,7 @@ Tools and test coupons:
 - `PRINTING.md` (material/process presets, orientation guidance, and print cautions)
 - `tests/ULP_Fit_Test.scad` (clearance test coupon)
 - `tests/ULP_Fin_Test.scad` (side-clip clearance × length coupon)
-- `tests/ULP_Spring_Test.scad` (centre spring-fin back-growth coupon, sprued by default)
+- `tests/ULP_Spring_Test.scad` (centre spring-fin back-growth coupon, sprued by default; `orientation_repeat` repeats the first growth values upside-down, max 10 blocks total)
 - `tests/ULP_Sprue_Keycaps.scad` (batch exported keycap STLs on breakaway sprues)
 
 ### Other ULP keycap models
@@ -241,7 +241,7 @@ Each ULP profile exposes a compact, curated set of Customizer controls:
 | `variant` | `profiles/ULP_Chicago_Steno.scad`: `Alpha` / `Convex` / `Thumb`; `profiles/ULP_Subliminal_Contradiction.scad`: `Alpha` / `Convex` |
 | `spacing` | `MX` = 19.05 pitch; `Choc_18x17` / `Choc_17x17` in Chicago Steno; `Choc` = 17.4 × 16.4 mm footprint in SC and mnhttn (mnhttn scales exterior X/Y only; socket stays fixed) |
 | `keyID` / `homeDot` | row/size selection and original homing-dot exterior where applicable |
-| `sprue_enable`, `columns`, `rows`, `pitch_x`, `pitch_y` | built-in batch grid: repeat the cap on a `columns × rows` grid with breakaway rods (default off, single cap output unchanged) |
+| `sprue_enable`, `columns`, `rows`, `pitch_x`, `pitch_y` | built-in batch grid: repeat the cap on a `columns × rows` grid with breakaway bars (default off; max `columns × rows <= 10` pieces per JLCPCB-friendly connected batch) |
 | `print_preset` | `MJF_PA12` (default, no change) / `SLA_Tough` (`+0.03 mm` fin clearance) / `FDM` (`+0.12 mm` fin clearance); see `PRINTING.md` |
 | `ulp_spring_back_growth` | back-of-spring-fin thickness growth (mm), `0.01 mm` steps |
 | `ulp_fin_clearance` | retention side-clip clearance/sizing (mm), `0.01 mm` steps |
@@ -374,9 +374,11 @@ the origin and extend rows toward `-Y`, with bar ends just outside the
 - **Built-in keycap batches (all four base profiles):** set
   `sprue_enable = true` and choose `columns`, `rows`, `pitch_x`, `pitch_y` in
   the profile Customizer. The default is `sprue_enable = false` so existing
-  single-cap exports are unchanged. The exporter renders matching cap, socket,
-  growth, and sprue stages for the whole grid and writes one connected,
-  watertight batch STL:
+  single-cap exports are unchanged. `columns * rows` is limited to **10**
+  connected pieces per batch (JLCPCB-friendly maximum) and enforced by the
+  profile/exporter. The exporter renders matching cap, socket, growth, and
+  sprue stages for the whole grid and writes one connected, watertight batch
+  STL:
 
   ```bash
   python3 tools/export_ulp.py profiles/ULP_Subliminal_Contradiction.scad \
@@ -390,7 +392,9 @@ the origin and extend rows toward `-Y`, with bar ends just outside the
   orientation (socket down, bottom `z=0`) for sprue assembly.
 - **Spring-fin test coupon:** `tests/ULP_Spring_Test.scad` connects its 4 × 2 blocks
   by default (`sprue_enable = true`). Set `sprue_enable = false` for separate
-  blocks.
+  blocks. Set `orientation_repeat = 4` or `5` to add upside-down copies of the
+  first 4/5 growth values directly below the first row (capped at 10 blocks
+  total) as a print-orientation test.
 - **Mixed batches:** `tests/ULP_Sprue_Keycaps.scad` imports exported keycap STLs and
   places them on a grid with sprues between adjacent caps. Export each cap
   first (centered XY, bottom at z = 0, canonical orientation), then edit the

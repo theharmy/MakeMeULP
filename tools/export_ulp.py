@@ -165,6 +165,23 @@ def _parse_defines(defines: list[str]) -> list[tuple[str, str]]:
     return parsed
 
 
+def validate_sprue_defines(defines: list[str]) -> None:
+    """Reject sprue grids with more than 10 connected pieces (JLCPCB limit)."""
+    mapping = {name: value for name, value in _parse_defines(defines)}
+    if mapping.get("sprue_enable", "false").lower() != "true":
+        return
+    try:
+        cols = int(float(mapping.get("columns", "4")))
+        rows = int(float(mapping.get("rows", "2")))
+    except ValueError as exc:
+        raise SystemExit(f"invalid sprue grid columns/rows: {exc}") from exc
+    if cols < 1 or rows < 1 or cols * rows > 10:
+        raise SystemExit(
+            f"sprue grid {cols}x{rows} exceeds JLCPCB-friendly maximum "
+            "of 10 connected pieces (columns * rows <= 10)"
+        )
+
+
 def auto_output_name(
     profile: Path,
     defines: list[str],
@@ -361,6 +378,7 @@ def main() -> int:
     profile = args.profile.resolve()
     if not profile.is_file():
         raise SystemExit(f"profile not found: {profile}")
+    validate_sprue_defines(args.define)
 
     if args.output is None:
         out_dir = args.output_dir
